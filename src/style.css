@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+
+@theme {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-number: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  /* Teachers' Coop colours, taken from the logo. Green is a shade darker so white text is readable on it. */
+  --color-leaf: #00802f;
+  --color-leaf-dark: #00641f;
+  --color-bark: #5a3008;
+  --color-ribbon: #cf1722;
+
+  --color-page: #f4f6f3;
+  --color-line: #d9d3cc;
+  --color-muted: #6b5a4b;
+  --color-ink: #351c05;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-bark);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-md border border-line bg-white px-5 font-semibold transition hover:border-leaf disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply border-leaf bg-leaf text-white hover:bg-leaf-dark;
+  }
+
+  .kbd {
+    @apply ml-2 hidden rounded border border-current px-1.5 font-sans text-xs opacity-70 lg:inline;
+  }
+
+  .badge {
+    @apply rounded bg-bark px-2 py-0.5 text-sm font-semibold whitespace-nowrap text-white;
+  }
+
+  .field {
+    @apply min-h-12 w-full rounded-md border border-line bg-white px-3 text-lg;
+  }
+
+  .choice {
+    @apply relative flex cursor-pointer items-center gap-2.5 rounded-md border border-line bg-white px-3 text-lg font-medium hover:border-leaf has-checked:border-leaf has-checked:bg-leaf has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-bark;
+  }
+
+  /* Large button of the step-by-step screen. */
+  .step-choice {
+    @apply flex flex-col justify-center rounded-lg border-2 border-line bg-white px-6 text-left transition hover:border-leaf active:scale-[0.98] active:border-leaf active:bg-leaf active:text-white;
+  }
+
+  .label {
+    @apply mb-1.5 block font-medium;
+  }
+}
+
+/* Movement: lists slide, a new ticket pops in, a call fills the wall screen. */
+.list-move,
+.list-enter-active,
+.list-leave-active {
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(1.5rem);
+}
+
+.list-leave-active {
+  position: absolute;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.call-enter-active,
+.call-leave-active {
+  transition: clip-path 0.5s ease;
+}
+
+.call-enter-from,
+.call-leave-to {
+  clip-path: circle(0% at 30% 50%);
+}
+
+.call-enter-to,
+.call-leave-from {
+  clip-path: circle(150% at 30% 50%);
+}
+
+.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 4mm;
+  }
+
+  body {
+    background: white;
+  }
+}
