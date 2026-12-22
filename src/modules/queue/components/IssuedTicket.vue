@@ -2,7 +2,7 @@
   <section class="mx-auto max-w-lg rounded-lg bg-white p-6 text-center print:p-0" aria-live="polite">
     <img :src="logo" alt="Teachers' Coop BPSTEMPC" class="mx-auto mb-3 hidden size-24 print:block" />
     <h1 class="text-xl">Your number</h1>
-    <p class="pop font-number text-[9rem] leading-none font-bold whitespace-nowrap text-leaf print:text-[7rem] print:text-black">
+    <p class="pop font-number text-[9rem] leading-none font-bold whitespace-nowrap text-leaf print:text-[min(7rem,34vw)] print:text-black">
       {{ ticket.label }}
     </p>
     <p v-if="ticket.express" class="mt-2 text-lg font-semibold">

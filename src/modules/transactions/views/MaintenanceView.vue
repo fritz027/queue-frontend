@@ -33,6 +33,7 @@
       <MediaPanel :pin="pin" @locked="lock" />
       <AnnouncementsPanel :pin="pin" @locked="lock" />
     </div>
+    <LicensePanel v-else-if="tab === 'license'" :pin="pin" @locked="lock" />
     <ReportPanel v-else :pin="pin" @locked="lock" />
   </template>
 </template>
@@ -40,6 +41,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import AnnouncementsPanel from '@/modules/announcements/components/AnnouncementsPanel.vue';
+import LicensePanel from '@/modules/license/LicensePanel.vue';
 import MediaPanel from '@/modules/media/components/MediaPanel.vue';
 import ReportPanel from '@/modules/reports/components/ReportPanel.vue';
 import TellersPanel from '@/modules/tellers/components/TellersPanel.vue';
@@ -54,6 +56,7 @@ const tabs = [
   { id: 'windows', label: 'Windows' },
   { id: 'display', label: 'Display' },
   { id: 'reports', label: 'Reports' },
+  { id: 'license', label: 'License' },
 ] as const;
 
 // Kept in memory only: the PIN is asked again after leaving this page.

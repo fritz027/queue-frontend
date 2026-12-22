@@ -1,5 +1,5 @@
 <template>
-  <div class="flex min-h-[calc(100dvh-2rem)] flex-col">
+  <div class="flex min-h-[calc(100dvh-2rem-var(--bar,0px))] flex-col">
     <header class="flex items-center justify-between gap-2">
       <h1 class="truncate text-xl font-semibold">{{ tellerWindow || 'Teller' }}</h1>
       <TellerMenu class="text-sm [&>span]:max-w-28" />
